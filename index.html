@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#15803d">
+
+    <title>SmartCanteen</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon192.png">
+</head>
+<body>
+
+    <!-- Sticky Header: Branding, online status, theme/install tools, and cart shortcut -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <h1>SmartCanteen</h1>
+                <p>Campus Canteen Ordering System</p>
+            </div>
+
+            <div class="header-actions">
+                <span id="status" class="status-badge">Online</span>
+                <button id="theme" type="button" class="tool-btn">Dark Mode</button>
+                <button id="install" type="button" class="tool-btn" hidden>Install App</button>
+                <button id="cart-shortcut" type="button" class="cart-shortcut" aria-label="Scroll to cart">
+                    <span>Cart</span>
+                    <span id="header-cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Menu Section: Search, sort, category filters, and food cards -->
+        <section aria-labelledby="menu-heading">
+            <div class="section-head">
+                <h2 id="menu-heading">Food Menu</h2>
+            </div>
+
+            <div class="controls-bar">
+                <input id="search" type="search" placeholder="Search food (e.g. Burger, Coffee)..." aria-label="Search food">
+
+                <div class="sort-wrap">
+                    <label for="sort">Sort:</label>
+                    <select id="sort" aria-label="Sort food by price">
+                        <option value="default">Default</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filters" role="group" aria-label="Filter food by category">
+                <button type="button" data-filter="All" class="active">All</button>
+                <button type="button" data-filter="Snacks">Snacks</button>
+                <button type="button" data-filter="Meals">Meals</button>
+                <button type="button" data-filter="Drinks">Drinks</button>
+                <button type="button" data-filter="Favourites">♥ Favourites</button>
+            </div>
+
+            <div class="menu" id="menu-grid">
+
+                <article class="card" data-category="Snacks" data-price="60" data-name="Burger" data-order="0">
+                    <button type="button" class="fav-btn" aria-label="Toggle favourite for Burger" aria-pressed="false" onclick="toggleFavorite('Burger', this)">♡</button>
+                    <img class="food-img" src="images/burger.svg" alt="Burger illustration">
+                    <h3>Burger</h3>
+                    <span class="category-tag">Snacks</span>
+                    <p class="price">₹60</p>
+                    <button type="button" class="add-btn" onclick="addToCart('Burger', 60, this)">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <article class="card" data-category="Meals" data-price="100" data-name="Pizza" data-order="1">
+                    <button type="button" class="fav-btn" aria-label="Toggle favourite for Pizza" aria-pressed="false" onclick="toggleFavorite('Pizza', this)">♡</button>
+                    <img class="food-img" src="images/pizza.svg" alt="Pizza illustration">
+                    <h3>Pizza</h3>
+                    <span class="category-tag">Meals</span>
+                    <p class="price">₹100</p>
+                    <button type="button" class="add-btn" onclick="addToCart('Pizza', 100, this)">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <article class="card" data-category="Snacks" data-price="50" data-name="Sandwich" data-order="2">
+                    <button type="button" class="fav-btn" aria-label="Toggle favourite for Sandwich" aria-pressed="false" onclick="toggleFavorite('Sandwich', this)">♡</button>
+                    <img class="food-img" src="images/sandwich.svg" alt="Sandwich illustration">
+                    <h3>Sandwich</h3>
+                    <span class="category-tag">Snacks</span>
+                    <p class="price">₹50</p>
+                    <button type="button" class="add-btn" onclick="addToCart('Sandwich', 50, this)">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <article class="card" data-category="Meals" data-price="80" data-name="Noodles" data-order="3">
+                    <button type="button" class="fav-btn" aria-label="Toggle favourite for Noodles" aria-pressed="false" onclick="toggleFavorite('Noodles', this)">♡</button>
+                    <img class="food-img" src="images/noodles.svg" alt="Noodles illustration">
+                    <h3>Noodles</h3>
+                    <span class="category-tag">Meals</span>
+                    <p class="price">₹80</p>
+                    <button type="button" class="add-btn" onclick="addToCart('Noodles', 80, this)">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <article class="card" data-category="Drinks" data-price="30" data-name="Coffee" data-order="4">
+                    <button type="button" class="fav-btn" aria-label="Toggle favourite for Coffee" aria-pressed="false" onclick="toggleFavorite('Coffee', this)">♡</button>
+                    <img class="food-img" src="images/coffee.svg" alt="Coffee illustration">
+                    <h3>Coffee</h3>
+                    <span class="category-tag">Drinks</span>
+                    <p class="price">₹30</p>
+                    <button type="button" class="add-btn" onclick="addToCart('Coffee', 30, this)">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <article class="card" data-category="Drinks" data-price="40" data-name="Fresh Juice" data-order="5">
+                    <button type="button" class="fav-btn" aria-label="Toggle favourite for Fresh Juice" aria-pressed="false" onclick="toggleFavorite('Fresh Juice', this)">♡</button>
+                    <img class="food-img" src="images/juice.svg" alt="Fresh Juice illustration">
+                    <h3>Fresh Juice</h3>
+                    <span class="category-tag">Drinks</span>
+                    <p class="price">₹40</p>
+                    <button type="button" class="add-btn" onclick="addToCart('Fresh Juice', 40, this)">
+                        Add to Cart
+                    </button>
+                </article>
+
+            </div>
+
+            <p id="empty-menu" class="empty-note" hidden>No matching food items found.</p>
+        </section>
+
+        <!-- Simulated Live Order Status Tracker -->
+        <section id="order-tracker" class="panel order-tracker" aria-live="polite" hidden>
+            <div class="tracker-head">
+                <h2>Live Order Status</h2>
+                <span id="tracker-order-id" class="order-badge">Order #0000</span>
+            </div>
+            <div class="status-steps" id="status-steps">
+                <div class="step" data-step="Received">
+                    <span class="step-dot">1</span>
+                    <span class="step-label">Received</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="Preparing">
+                    <span class="step-dot">2</span>
+                    <span class="step-label">Preparing</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="Ready">
+                    <span class="step-dot">3</span>
+                    <span class="step-label">Ready</span>
+                </div>
+            </div>
+            <p id="tracker-note" class="tracker-note">Order received by the canteen.</p>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart-section" class="panel cart" aria-labelledby="cart-heading">
+            <h2 id="cart-heading">Your Cart</h2>
+
+            <ul id="cart-items"></ul>
+
+            <div class="cart-footer">
+                <h3>Total: ₹<span id="total">0</span></h3>
+                <div class="cart-buttons">
+                    <button type="button" id="place-order-btn" onclick="placeOrder()">Place Order</button>
+                    <button type="button" class="clear" onclick="clearCart()">Clear Cart</button>
+                </div>
+            </div>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <!-- Order History Section -->
+        <section class="panel history-panel" aria-labelledby="history-heading">
+            <h2 id="history-heading">Order History</h2>
+            <ul id="history"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>SmartCanteen | Campus Food Ordering PWA</p>
+    </footer>
+
+    <!-- Order Confirmation Summary Modal -->
+    <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-card">
+            <h2 id="modal-title">Confirm Your Order</h2>
+            <p class="modal-subtitle">Please review your items before placing the order:</p>
+            <ul id="summary-items" class="summary-list"></ul>
+            <div class="summary-total">
+                <span>Total Amount</span>
+                <strong>₹<span id="summary-total">0</span></strong>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" onclick="closeOrderModal()">Cancel</button>
+                <button type="button" id="confirm-order-btn" onclick="confirmOrder()">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
